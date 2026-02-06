@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensaje Especial</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: #ffe6f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+  }
+
+  h1 {
+    position: relative;
+    z-index: 2;
+    font-size: 3.5rem;
+    text-align: center;
+    color: #ff0066;
+    text-shadow: 2px 2px 10px #fff;
+    margin: 0;
+    padding: 10px;
+  }
+
+  h2 {
+    position: relative;
+    z-index: 2;
+    font-size: 2rem;
+    text-align: center;
+    color: #ff3366;
+    margin: 10px 0 0 0;
+    text-shadow: 1px 1px 5px #fff;
+  }
+
+  p {
+    position: relative;
+    z-index: 2;
+    font-size: 1.2rem;
+    text-align: center;
+    color: #ff6699;
+    margin: 5px 0 0 0;
+    text-shadow: 1px 1px 3px #fff;
+  }
+
+  .heart {
+    position: absolute;
+    transform: rotate(-45deg);
+    opacity: 0.7;
+    animation: float linear infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -50%;
+    left: 0;
+  }
+
+  .heart::after {
+    left: 50%;
+    top: 0;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0) rotate(-45deg);
+      opacity: 0.7;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-120vh) rotate(-45deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Sos Hermosa preciosa de ojitos lindos sonrisa hermosa</h1>
+<h2>Tkm Braulio ❤️</h2>
+<p>Página creada con cariño de Braulio para Any 💖</p>
+
+<script>
+  const numberOfHearts = 40;
+  const colors = ['#ff6699', '#ff3366', '#ff0033', '#ff99cc', '#ff3399'];
+
+  for(let i = 0; i < numberOfHearts; i++){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    
+    // Tamaño aleatorio
+    const size = 20 + Math.random() * 40;
+    heart.style.width = size + 'px';
+    heart.style.height = size + 'px';
+
+    // Color aleatorio
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.backgroundColor = color;
+    heart.style.setProperty('--color', color);
+
+    // Posición horizontal aleatoria
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    // Velocidad aleatoria
+    heart.style.animationDuration = 4 + Math.random() * 5 + 's';
+
+    // Suavizar movimiento horizontal
+    heart.style.animationName = 'float';
+    
+    document.body.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
